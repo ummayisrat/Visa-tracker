@@ -14,6 +14,21 @@ Built by a visa processing officer, based on real day-to-day work in the industr
 - **Document checklist** for each client (passport copy, photo, NID, bank statement, application form)
 - **Client tracking link:** a private link where a client can see only their name, country and visa status, with no passport or phone details
 - **Branded interface** with a welcome animation and watermark background
+## Screenshots
+
+All screenshots use fake demo data.
+
+### Login
+![Login page](screenshots/login.png)
+
+### Client list with status summary and passport expiry alert
+![Client list](screenshots/clients.png)
+
+### Document checklist
+![Document checklist](screenshots/documents.png)
+
+### Client tracking page
+![Tracking page](screenshots/tracking.png)
 
 ## Tech Stack
 
