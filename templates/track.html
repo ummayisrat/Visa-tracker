@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trip Zone - Visa Status</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-box">
+        <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Trip Zone">
+        <h2>Visa Status</h2>
+
+        {% if client %}
+            <p><b>Name:</b> {{ client[0] }}</p>
+            <p><b>Country:</b> {{ client[1] }}</p>
+            <p><span class="status-badge">{{ client[2] }}</span></p>
+
+            <h3>Progress</h3>
+            <ul class="progress" style="text-align:left;">
+                {% for s in status_list %}
+                <li {% if s == client[2] %}class="current"{% endif %}>{{ s }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="error">Invalid tracking link.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

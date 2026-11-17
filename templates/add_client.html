@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Client - Trip Zone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Trip Zone">
+        <div class="nav">
+            <a href="/clients">Back to List</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="form-box">
+        <h2>Add New Client</h2>
+        <form method="POST">
+            <label>Name</label>
+            <input type="text" name="name">
+
+            <label>Birthdate</label>
+            <input type="date" name="birthdate">
+
+            <label>Phone</label>
+            <input type="text" name="phone">
+
+            <label>Country</label>
+            <input type="text" name="country">
+
+            <label>Passport Number</label>
+            <input type="text" name="passport">
+
+            <label>Passport Issue</label>
+            <input type="date" name="passport_issue">
+
+            <label>Passport Expiry</label>
+            <input type="date" name="passport_expiry">
+
+            <button type="submit">Save</button>
+        </form>
+    </div>
+</body>
+</html>

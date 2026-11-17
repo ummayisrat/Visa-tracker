@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Clients - Trip Zone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <img src="{{ url_for('static', filename='plane.png') }}" class="flying-plane" alt="">
+    <div class="header">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Trip Zone">
+        <div class="nav">
+            <a href="/add">Add New Client</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Summary</h3>
+        <div class="summary">
+            {% for item in status_counts %}
+            <span><b>{{ item[0] }}:</b> {{ item[1] }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <form method="GET" action="/clients">
+            <input type="text" name="search" placeholder="Name, phone ba passport" value="{{ search }}">
+            <button type="submit">Search</button>
+            <a href="/clients">Clear</a>
+        </form>
+    </div>
+
+    <div class="card">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Country</th>
+                <th>Passport</th>
+                <th>Issue</th>
+                <th>Expiry</th>
+                <th>Status</th>
+                <th>Change Status</th>
+                <th class="center">Action</th>
+            </tr>
+            {% for client in clients %}
+            <tr>
+                <td>{{ client[0] }}</td>
+                <td>{{ client[1] }}</td>
+                <td>{{ client[2] }}</td>
+                <td>{{ client[3] }}</td>
+                <td>{{ client[4] }}</td>
+                <td>{{ client[5] }}</td>
+                <td {% if client[6] < limit_date %}class="expiry-warning"{% endif %}>{{ client[6] }}</td>
+                <td>{{ client[7] }}</td>
+                <td>
+                    <form method="POST" action="/update_status/{{ client[0] }}">
+                        <select name="status">
+                            {% for s in status_list %}
+                            <option value="{{ s }}" {% if s == client[7] %}selected{% endif %}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+                <td>
+                    <div class="actions">
+                        <div class="action-row">
+                            <a href="/edit/{{ client[0] }}" class="btn-blue">Edit</a>
+                            <a href="/documents/{{ client[0] }}" class="btn-blue">Documents</a>
+                        </div>
+
+                        <form method="POST" action="/delete/{{ client[0] }}" onsubmit="return confirm('Delete this client?');">
+                            <button type="submit">Delete</button>
+                        </form>
+
+                        <input type="text" readonly size="30" value="{{ request.host_url }}track/{{ client[9] }}">
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Client - Trip Zone</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Trip Zone">
+        <div class="nav">
+            <a href="/clients">Back to List</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="form-box">
+        <h2>Edit Client</h2>
+        <form method="POST">
+            <label>Name</label>
+            <input type="text" name="name" value="{{ client[1] }}">
+
+            <label>Birthdate</label>
+            <input type="date" name="birthdate" value="{{ client[8] }}">
+
+            <label>Phone</label>
+            <input type="text" name="phone" value="{{ client[2] }}">
+
+            <label>Country</label>
+            <input type="text" name="country" value="{{ client[3] }}">
+
+            <label>Passport Number</label>
+            <input type="text" name="passport" value="{{ client[4] }}">
+
+            <label>Passport Issue</label>
+            <input type="date" name="passport_issue" value="{{ client[5] }}">
+
+            <label>Passport Expiry</label>
+            <input type="date" name="passport_expiry" value="{{ client[6] }}">
+
+            <button type="submit">Save Changes</button>
+            <a href="/clients">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
