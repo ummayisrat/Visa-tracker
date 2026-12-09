@@ -1,4 +1,4 @@
-# Trip Zone Visa Tracker
+# Visa Tracker
 
 A web application for tracking visa applications at a travel agency. It replaces manual notes and spreadsheets with one place to manage clients, documents, deadlines and application status.
 
